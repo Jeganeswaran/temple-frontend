@@ -1,0 +1,91 @@
+/* Generated from the legacy static site (legacy/assets/js). Edit freely — this is now the source of truth. */
+import type { TempleGroup } from "../types";
+
+/** Sacred temple groups & yatra circuits. total = temples in the traditional group; members = ids listed in TEMPLES. */
+export const TEMPLE_GROUPS: readonly TempleGroup[] = [
+  {
+    id: "jyotirlinga",
+    wikiTitles: ["Jyotirlinga"],
+    total: 12,
+    members: ["kashi", "somnath"],
+    tint: ["#F3D98B", "#B9792A"],
+    name: { en: "12 Jyotirlingas", hi: "12 ज्योतिर्लिंग", te: "12 జ్యోతిర్లింగాలు", ta: "12 ஜோதிர்லிங்கங்கள்" },
+  },
+  {
+    id: "divya",
+    wikiTitles: ["Divya_Desam"],
+    total: 108,
+    members: ["tirupati", "jagannath"],
+    tint: ["#F9C46B", "#D9631E"],
+    name: { en: "108 Divya Desams", hi: "108 दिव्य देशम", te: "108 దివ్య దేశాలు", ta: "108 திவ்ய தேசங்கள்" },
+  },
+  {
+    id: "chardham",
+    wikiTitles: ["Char_Dham"],
+    total: 4,
+    members: ["jagannath"],
+    tint: ["#9FC5E8", "#3D6E9C"],
+    name: { en: "Char Dham", hi: "चार धाम", te: "చార్ ధామ్", ta: "சார் தாம்" },
+  },
+  {
+    id: "arupadai",
+    wikiTitles: ["Arupadaiveedu"],
+    total: 6,
+    members: ["palani"],
+    tint: ["#F5993F", "#8C2230"],
+    name: { en: "Arupadai Veedu", hi: "अरुपदै वीडु", te: "ఆరుపడై వీడు", ta: "அறுபடை வீடுகள்" },
+  },
+  {
+    id: "chola",
+    wikiTitles: ["Great_Living_Chola_Temples"],
+    total: 3,
+    members: ["brihadeeswarar"],
+    tint: ["#E8C463", "#94691B"],
+    name: {
+      en: "Great Living Chola Temples",
+      hi: "महान जीवंत चोल मंदिर",
+      te: "గొప్ప చోళ ఆలయాలు",
+      ta: "சோழர் பெருங்கோயில்கள்",
+    },
+  },
+  {
+    id: "shakti",
+    wikiTitles: ["Shakti_Peetha"],
+    total: 51,
+    members: [],
+    tint: ["#F7A8B8", "#8C2230"],
+    name: { en: "Shakti Peethas", hi: "शक्तिपीठ", te: "శక్తి పీఠాలు", ta: "சக்தி பீடங்கள்" },
+  },
+  {
+    id: "panchabhoota",
+    wikiTitles: ["Pancha_Bhoota_Stalam"],
+    total: 5,
+    members: [],
+    tint: ["#C8E6C9", "#2E7D4F"],
+    name: { en: "Pancha Bhoota Sthalams", hi: "पंचभूत स्थल", te: "పంచభూత స్థలాలు", ta: "பஞ்சபூதத் தலங்கள்" },
+  },
+  {
+    id: "pancharama",
+    wikiTitles: ["Amararama"],
+    total: 5,
+    members: [],
+    tint: ["#FCD3A5", "#B44A16"],
+    name: { en: "Pancharama Kshetras", hi: "पंचाराम क्षेत्र", te: "పంచారామ క్షేత్రాలు", ta: "பஞ்சாராம க்ஷேத்திரங்கள்" },
+  },
+  {
+    id: "panchkedar",
+    wikiTitles: ["Panch_Kedar"],
+    total: 5,
+    members: [],
+    tint: ["#B3D4F0", "#35597A"],
+    name: { en: "Panch Kedar", hi: "पंच केदार", te: "పంచ కేదారాలు", ta: "பஞ்ச கேதாரங்கள்" },
+  },
+  {
+    id: "ashtavinayak",
+    wikiTitles: ["Ashtavinayaka"],
+    total: 8,
+    members: [],
+    tint: ["#FFB6C8", "#A83A44"],
+    name: { en: "Ashtavinayak", hi: "अष्टविनायक", te: "అష్టవినాయక", ta: "அஷ்டவிநாயகர்" },
+  },
+];

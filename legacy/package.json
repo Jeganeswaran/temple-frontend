@@ -1,0 +1,18 @@
+{
+  "name": "our-temples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OurTemples \u00e2\u20ac\u201c a multilingual sacred heritage directory (static site).",
+  "scripts": {
+    "build": "tailwindcss -i ./src/css/app.css -o ./assets/css/app.css --minify",
+    "dev": "tailwindcss -i ./src/css/app.css -o ./assets/css/app.css --watch",
+    "vendor": "node -e \"const fs=require('fs');fs.mkdirSync('assets/vendor/leaflet',{recursive:true});for(const f of ['dist/leaflet.js','dist/leaflet.css','LICENSE'])fs.copyFileSync('node_modules/leaflet/'+f,'assets/vendor/leaflet/'+f.split('/').pop())\""
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

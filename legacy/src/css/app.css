@@ -1,0 +1,531 @@
+/* =========================================================================
+   OurTemples — Design System (Tailwind CSS v4 source)
+   Build:  npm run build   →  assets/css/app.css
+   Watch:  npm run dev
+   ========================================================================= */
+
+@import "tailwindcss" source(none);
+
+/* Files scanned for class names (markup + JS-rendered templates). */
+@source "../../*.html";
+@source "../../assets/js";
+
+/* -------------------------------------------------------------------------
+   Language variants — JS sets <body class="lang-xx">.
+   lang-en:    English only (e.g. drop caps)
+   lang-indic: Hindi, Telugu, Tamil (taller scripts → smaller, looser type)
+   lang-south: Telugu, Tamil (longest words → smallest display sizes)
+   ------------------------------------------------------------------------- */
+@custom-variant lang-en (&:where(.lang-en *));
+@custom-variant lang-indic (&:where(.lang-hi *, .lang-te *, .lang-ta *));
+@custom-variant lang-south (&:where(.lang-te *, .lang-ta *));
+
+/* -------------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------------- */
+@theme {
+  /* Typography — locally hosted, see @font-face below */
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil",
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --font-display: "Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Telugu", "Noto Serif Tamil",
+    Georgia, "Times New Roman", serif;
+
+  --text-display: clamp(2.5rem, 5.6vw, 4.5rem);
+  --text-display--line-height: 1.06;
+  --text-title: clamp(2rem, 4.2vw, 3.25rem);
+  --text-title--line-height: 1.12;
+
+  /* Brand — temple maroon (700 = original brand colour #6B0F1A) */
+  --color-brand-50: #fbf3f3;
+  --color-brand-100: #f6e3e4;
+  --color-brand-200: #edc4c7;
+  --color-brand-300: #de979c;
+  --color-brand-400: #c8626a;
+  --color-brand-500: #a83a44;
+  --color-brand-600: #8c2230;
+  --color-brand-700: #6b0f1a;
+  --color-brand-800: #550c15;
+  --color-brand-900: #3d0710;
+  --color-brand-950: #2a050b;
+  --color-brand-975: #1c0307;
+
+  /* Accent — saffron (500 = original #F28C28; 700 passes AA for text on light & white text on it) */
+  --color-saffron-50: #fff7ed;
+  --color-saffron-100: #feebd3;
+  --color-saffron-200: #fcd3a5;
+  --color-saffron-300: #f9b46c;
+  --color-saffron-400: #f5993f;
+  --color-saffron-500: #f28c28;
+  --color-saffron-600: #d9631e;
+  --color-saffron-700: #b44a16;
+  --color-saffron-800: #8f3a16;
+
+  /* Secondary — temple gold (used for primary CTAs and highlights) */
+  --color-gold-100: #fbf1d3;
+  --color-gold-200: #f3d98b;
+  --color-gold-300: #e8c463;
+  --color-gold-400: #d4a73c;
+  --color-gold-500: #b98a26;
+  --color-gold-600: #94691b;
+
+  /* Neutrals — warm sand (50 = page background, 900 = body ink) */
+  --color-sand-50: #fffbf5;
+  --color-sand-100: #fbf3e6;
+  --color-sand-200: #f1e4d0;
+  --color-sand-300: #e3cfb2;
+  --color-sand-400: #bfa88e;
+  --color-sand-500: #9a8471;
+  --color-sand-600: #6e5a4c;
+  --color-sand-700: #5c4a3e;
+  --color-sand-800: #3f3129;
+  --color-sand-900: #2b1a12;
+
+  /* Feedback */
+  --color-success-50: #e8f7ee;
+  --color-success-400: #3ddc84;
+  --color-success-700: #127a43;
+  --color-danger-50: #ffedec;
+  --color-danger-400: #ff6b6b;
+  --color-danger-500: #e5484d;
+  --color-danger-700: #b3261e;
+
+  /* Layout */
+  --container-page: 75rem;
+
+  /* Elevation — soft, brand-tinted */
+  --shadow-card: 0 1px 2px rgb(61 7 16 / 0.04), 0 6px 20px -8px rgb(61 7 16 / 0.1);
+  --shadow-card-hover: 0 2px 4px rgb(61 7 16 / 0.05), 0 20px 40px -12px rgb(61 7 16 / 0.2);
+  --shadow-overlay: 0 24px 56px -16px rgb(28 3 7 / 0.45);
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-flicker: flicker 1.8s ease-in-out infinite;
+  @keyframes flicker {
+    25% { transform: scale(1.04, 0.96) rotate(-2deg); }
+    50% { transform: scale(0.96, 1.06) rotate(2deg); }
+    75% { transform: scale(1.02, 0.98); }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Local fonts (WOFF2 variable, OFL — sourced from Fontsource).
+   unicode-range ensures each script file is only downloaded when needed.
+   ------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("../fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("../fonts/cormorant-garamond-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("../fonts/cormorant-garamond-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("../fonts/cormorant-garamond-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/noto-sans-devanagari-devanagari-wght-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/noto-serif-devanagari-devanagari-wght-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+@font-face {
+  font-family: "Noto Sans Telugu";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/noto-sans-telugu-telugu-wght-normal.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Noto Serif Telugu";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/noto-serif-telugu-telugu-wght-normal.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Noto Sans Tamil";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/noto-sans-tamil-tamil-wght-normal.woff2") format("woff2");
+  unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC;
+}
+@font-face {
+  font-family: "Noto Serif Tamil";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/noto-serif-tamil-tamil-wght-normal.woff2") format("woff2");
+  unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC;
+}
+
+/* -------------------------------------------------------------------------
+   Base — <body> classes are overwritten by JS (lang switch), so page-level
+   styling lives here rather than on the element.
+   ------------------------------------------------------------------------- */
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+  body {
+    @apply overflow-x-hidden bg-sand-50 font-sans text-sand-900;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-gold-200 text-brand-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-saffron-500;
+  }
+  [role="button"], [role="link"] {
+    @apply cursor-pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { @apply scroll-auto; }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Components — shared building blocks used by markup and JS templates.
+   ------------------------------------------------------------------------- */
+@layer components {
+  /* Layout */
+  .page-container {
+    @apply mx-auto w-full max-w-page px-5 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-20 lg:py-28;
+  }
+  .section-head {
+    @apply mx-auto mb-12 max-w-2xl text-center lg:mb-14;
+  }
+  .section-lede {
+    @apply mt-4 text-base leading-relaxed text-sand-600;
+  }
+  .view {
+    @apply hidden;
+    &.active { @apply block; }
+  }
+
+  /* Typography */
+  .kicker {
+    @apply text-xs font-semibold tracking-[0.18em] text-saffron-700 uppercase lang-indic:tracking-wider;
+  }
+  .heading-display {
+    @apply font-display text-display font-semibold tracking-tight text-balance;
+    @apply lang-indic:text-[clamp(2.1rem,4.8vw,3.9rem)] lang-indic:leading-[1.3] lang-indic:tracking-normal;
+    @apply lang-south:text-[clamp(1.9rem,4.2vw,3.3rem)] lang-south:leading-[1.35];
+  }
+  .heading-section {
+    @apply mt-3 font-display text-title font-semibold text-balance text-brand-900;
+    @apply lang-indic:text-[clamp(1.75rem,3.6vw,2.75rem)] lang-indic:leading-[1.35];
+    @apply lang-south:text-[clamp(1.6rem,3.2vw,2.5rem)] lang-south:leading-[1.4];
+  }
+  .heading-sub {
+    @apply mt-1.5 mb-5 font-display text-3xl font-semibold leading-tight text-brand-900 sm:text-4xl;
+    @apply lang-indic:text-2xl lang-indic:leading-snug sm:lang-indic:text-3xl;
+  }
+  .heading-card {
+    @apply font-display text-2xl font-semibold leading-tight text-brand-900;
+    @apply lang-indic:text-xl lang-indic:leading-snug;
+  }
+  .ornament {
+    @apply mt-4 flex items-center justify-center gap-3 text-base;
+    & > i { @apply h-px w-14 bg-linear-to-r from-transparent to-gold-400; }
+    & > i:last-child { @apply bg-linear-to-l; }
+  }
+
+  /* Brand mark */
+  .logo {
+    @apply inline-flex items-center gap-2.5 font-display text-2xl font-bold whitespace-nowrap text-white sm:text-[28px];
+    & span { @apply text-gold-200; }
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap;
+    @apply transition duration-200 ease-soft select-none active:scale-[0.98];
+    @apply disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-gold-300 text-brand-950 shadow-sm hover:bg-gold-200 focus-visible:outline-gold-200;
+  }
+  .btn-accent {
+    @apply bg-saffron-700 text-white hover:bg-saffron-800;
+  }
+  .btn-ghost {
+    @apply border border-white/40 bg-white/5 text-white hover:border-white/70 hover:bg-white/15 focus-visible:outline-white;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-[15px];
+  }
+
+  /* Navigation */
+  .site-nav {
+    @apply fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300;
+    &.scrolled, &.solid { @apply bg-brand-950/95 shadow-lg shadow-black/15 backdrop-blur-md; }
+  }
+  /* Desktop links from xl; Telugu/Tamil labels are longer, so they wait for 2xl. */
+  .nav-links {
+    @apply hidden xl:flex xl:items-center xl:gap-6 xl:lang-south:hidden 2xl:lang-south:flex;
+    &.open {
+      @apply max-xl:absolute max-xl:inset-x-0 max-xl:top-18 max-xl:flex max-xl:flex-col max-xl:gap-1 max-xl:border-t max-xl:border-white/10 max-xl:bg-brand-950 max-xl:px-5 max-xl:pt-3 max-xl:pb-5 max-xl:shadow-lg max-xl:shadow-black/20;
+      @apply max-2xl:lang-south:absolute max-2xl:lang-south:inset-x-0 max-2xl:lang-south:top-18 max-2xl:lang-south:flex max-2xl:lang-south:flex-col max-2xl:lang-south:gap-1 max-2xl:lang-south:border-t max-2xl:lang-south:border-white/10 max-2xl:lang-south:bg-brand-950 max-2xl:lang-south:px-5 max-2xl:lang-south:pt-3 max-2xl:lang-south:pb-5 max-2xl:lang-south:shadow-lg max-2xl:lang-south:shadow-black/20;
+    }
+  }
+  /* Elements shown only while the burger menu is in use (burger button, in-menu CTA) */
+  .nav-mobile {
+    @apply xl:hidden xl:lang-south:block 2xl:lang-south:hidden;
+  }
+  .nav-link {
+    @apply relative block cursor-pointer py-3 text-base font-medium whitespace-nowrap text-sand-100 transition-colors hover:text-gold-200;
+    @apply xl:py-2 xl:text-sm;
+    @apply xl:after:absolute xl:after:inset-x-0 xl:after:bottom-0 xl:after:h-0.5 xl:after:origin-left xl:after:scale-x-0 xl:after:bg-gold-400 xl:after:transition-transform xl:after:duration-300 xl:hover:after:scale-x-100;
+  }
+  .nav-link[aria-current="page"] {
+    @apply text-gold-200 xl:after:scale-x-100;
+  }
+  .lang-btn {
+    @apply min-w-8 cursor-pointer rounded-full px-2 py-1.5 text-[13px] text-sand-200 transition-colors hover:text-white sm:px-2.5;
+    &.active { @apply bg-gold-300 font-semibold text-brand-950; }
+  }
+  .tab-link {
+    @apply cursor-pointer border-b-2 border-transparent px-4 py-4 text-sm font-medium whitespace-nowrap text-sand-600 transition-colors;
+    @apply hover:border-saffron-500 hover:text-brand-700;
+    &.active { @apply border-saffron-500 text-brand-700; }
+  }
+
+  /* Surfaces */
+  .surface {
+    @apply rounded-2xl border border-sand-200 bg-white shadow-card;
+  }
+  .card {
+    @apply flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-card transition duration-300 ease-soft;
+    @apply hover:-translate-y-1 hover:shadow-card-hover motion-reduce:hover:translate-y-0;
+  }
+
+  /* Pills, chips & badges */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+  .pill-glass {
+    @apply border border-white/25 bg-black/25 text-white backdrop-blur-sm;
+  }
+  .pill-gold {
+    @apply bg-gold-300 font-semibold text-brand-950;
+  }
+  .pill-light {
+    @apply bg-white/95 font-semibold text-brand-700 shadow-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-sand-200 bg-white px-3.5 py-1.5 text-sm text-brand-700;
+  }
+  .chip-dismiss {
+    @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gold-300 bg-saffron-50 px-3.5 py-1.5 text-sm text-brand-700 transition-colors hover:border-brand-700;
+  }
+  .filter-btn {
+    @apply cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2 text-sm font-medium text-sand-700 transition-colors;
+    @apply hover:border-brand-700 hover:text-brand-700;
+    &.active { @apply border-brand-700 bg-brand-700 text-white; }
+  }
+  .tag-link {
+    @apply rounded-full border border-white/20 bg-white/10 px-3 py-1 text-white/90 backdrop-blur-sm transition-colors hover:bg-gold-300 hover:text-brand-950;
+  }
+
+  /* Forms */
+  .field {
+    @apply w-full min-w-0 bg-transparent text-[15px] text-sand-900 outline-none placeholder:text-sand-500;
+  }
+
+  /* Image layers & data-driven tints (custom props set by hydrate()) */
+  .ph {
+    @apply absolute inset-0 size-full object-cover opacity-0 transition-[opacity,transform] duration-700 ease-soft;
+    &.loaded { @apply opacity-100; }
+  }
+  .tint-radial {
+    @apply bg-brand-800 bg-[radial-gradient(circle_at_70%_25%,var(--tint-from),var(--tint-to)_75%)];
+  }
+  .tint-linear {
+    @apply bg-brand-800 bg-linear-135 from-(--tint-from) to-(--tint-to);
+  }
+
+  /* Scroll reveal (JS adds .show) */
+  .reveal {
+    @apply translate-y-4 opacity-0 transition duration-700 ease-soft;
+    @apply motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none;
+    &.show { @apply translate-y-0 opacity-100; }
+  }
+
+  /* Long-form text */
+  .prose-history {
+    @apply text-base leading-8 text-sand-800 sm:text-[17px] sm:leading-9;
+    @apply lang-en:first-letter:float-left lang-en:first-letter:pt-1.5 lang-en:first-letter:pr-3 lang-en:first-letter:font-display lang-en:first-letter:text-7xl lang-en:first-letter:leading-[0.85] lang-en:first-letter:text-saffron-700;
+  }
+
+  /* Inner-page hero + breadcrumbs */
+  .page-hero {
+    @apply relative overflow-hidden bg-brand-900 pt-32 pb-16 text-white sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24;
+    @apply bg-[radial-gradient(circle_at_85%_10%,--alpha(var(--color-saffron-500)/35%),transparent_55%)];
+  }
+  .page-hero-mandala {
+    @apply pointer-events-none absolute -top-40 -right-48 size-[620px] opacity-[.08] sm:-right-32;
+  }
+  .crumbs {
+    @apply flex flex-wrap items-center gap-2 text-sm text-sand-300;
+    & a { @apply transition-colors hover:text-gold-200; }
+    & [aria-current] { @apply text-gold-200; }
+  }
+
+  /* Form controls (contact / submit / search filters) */
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-brand-900;
+  }
+  .input {
+    @apply block w-full min-w-0 rounded-xl border border-sand-300 bg-white px-4 py-3 text-[15px] text-sand-900 transition-colors outline-none placeholder:text-sand-500;
+    @apply hover:border-sand-400 focus:border-saffron-500 focus:ring-4 focus:ring-saffron-100;
+    @apply user-invalid:border-danger-400;
+  }
+  select.input { @apply cursor-pointer; }
+
+  /* FAQ disclosure */
+  .faq > summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-brand-900 marker:hidden;
+    @apply after:text-xl after:leading-none after:text-saffron-700 after:content-['+'] group-open:after:content-['−'];
+    &::-webkit-details-marker { display: none; }
+  }
+
+  /* Overlays */
+  .lb-btn {
+    @apply absolute grid size-11 cursor-pointer place-items-center rounded-full bg-white/10 text-2xl text-white transition-colors hover:bg-gold-300 hover:text-brand-950 sm:size-12;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Home page — light hero, quick-link cards, groups
+   ------------------------------------------------------------------------- */
+@layer components {
+  .home-chip {
+    @apply inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-[13px] font-medium text-brand-900 transition-colors hover:bg-brand-100 hover:text-brand-700;
+    &:first-child { @apply bg-gold-100 hover:bg-gold-200; }
+  }
+  .btn-outline {
+    @apply border border-brand-700/70 bg-white text-brand-800 hover:border-brand-700 hover:bg-brand-50;
+  }
+  .btn-gold {
+    @apply bg-gold-300 text-brand-975 shadow-sm hover:bg-gold-200;
+  }
+  .heading-bar {
+    @apply font-sans text-2xl font-extrabold tracking-tight text-brand-975 sm:text-3xl;
+    @apply after:mt-2.5 after:block after:h-1 after:w-11 after:rounded-full after:bg-gold-400;
+  }
+  /* Hero photo fades into the page on its left and bottom edges */
+  .hero-fade {
+    mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to top, transparent, #000 30%);
+    mask-composite: intersect;
+  }
+}
+
+/* Light nav variant (<body data-nav="light">). Unlayered so it beats the
+   utility classes baked into the shared nav markup. */
+.site-nav.light {
+  background: rgb(255 255 255 / 0.96);
+  border-bottom: 1px solid var(--color-sand-200);
+  backdrop-filter: blur(12px);
+  &.scrolled { box-shadow: var(--shadow-card); }
+  .logo, .logo span { color: var(--color-brand-900); }
+  .logo span span { color: var(--color-saffron-700); }
+  .logo circle { stroke: var(--color-gold-400); }
+  .logo path { fill: var(--color-brand-700); }
+  .nav-link { color: var(--color-brand-900); }
+  .nav-link:hover { color: var(--color-saffron-700); }
+  .nav-icon { color: var(--color-brand-900); }
+  .nav-icon:hover { background: var(--color-brand-50); }
+  #langs { border-color: var(--color-sand-300); background: var(--color-sand-50); }
+  .lang-btn { color: var(--color-sand-700); }
+  .lang-btn:hover { color: var(--color-brand-900); }
+  .lang-btn.active { background: var(--color-brand-700); color: #fff; }
+  .nav-links.open { background: #fff; border-color: var(--color-sand-200); }
+  .nav-links li { border-color: var(--color-sand-200); }
+}
+@media (width >= 80rem) {
+  .site-nav.light .nav-link { padding-inline: 0.875rem; border-radius: 9999px; }
+  .site-nav.light .nav-link::after { display: none; }
+  .site-nav.light .nav-link[aria-current="page"] { background: var(--color-brand-700); color: #fff; }
+  .site-nav.light .nav-links { gap: 0.25rem; }
+}
+
+/* Nav mega-menu (Temples dropdown) — desktop only; the burger menu shows plain links */
+.mega {
+  position: absolute; top: 100%; left: 50%; z-index: 60;
+  padding-top: 0.75rem;                       /* hover bridge between link and panel */
+  transform: translate(-38%, 6px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.nav-drop.open .mega {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-38%, 0);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.nav-drop.open .drop-btn svg { transform: rotate(180deg); }
+.drop-btn { color: var(--color-sand-100); }
+.drop-btn:hover { color: var(--color-gold-200); }
+.site-nav.light .drop-btn { color: var(--color-brand-900); }
+.site-nav.light .drop-btn:hover { background: var(--color-brand-50); }
+.nav-links.open .mega { display: none; }
+@media (width < 80rem) { .mega { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mega, .nav-drop.open .mega { transition: none; } }
+@media (width >= 80rem) {
+  .nav-drop .nav-link { padding-right: 0.25rem; }
+  .site-nav.light .nav-drop .nav-link[aria-current="page"] { padding-right: 0.875rem; }
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2a050b" />
+<meta name="description" content="Explore sacred temples of Bharat — legends, darshan timings, festivals, architecture and how to reach them." />
+<title>Our Temples – Discover Sacred Heritage</title>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="lang-en" data-page="home" data-nav="light">
+<!-- Nav, footer and toast are injected by assets/js/core.js -->
+
+<main id="main">
+<header class="home-hero relative overflow-hidden bg-linear-to-b from-white via-sand-50 to-saffron-50/70 pt-18" id="home">
+  <!-- Hero photo (right) — falls back to a soft sun glow until the photo loads -->
+  <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] lg:block" aria-hidden="true">
+    <div class="absolute top-[10%] right-[18%] size-[420px] rounded-full bg-radial from-gold-200/70 via-saffron-300/25 to-transparent to-70%"></div>
+    <img class="hero-fade absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-1000 [&.loaded]:opacity-100" id="heroPhoto" alt="">
+  </div>
+
+  <div class="page-container relative z-10 pt-12 pb-10 sm:pt-16 lg:pt-20">
+    <div class="hero-content reveal max-w-2xl">
+      <p class="text-base font-semibold text-success-700 sm:text-lg" data-i18n="hEye"></p>
+      <h1 class="mt-3 font-sans text-5xl font-extrabold tracking-[-0.035em] text-brand-975 sm:text-7xl lang-indic:text-4xl lang-indic:leading-snug sm:lang-indic:text-6xl">
+        <span data-i18n="hT1"></span>
+        <span class="relative inline-block text-brand-700"><span data-i18n="hT2"></span><svg class="absolute -bottom-3 left-[4%] h-3 w-[92%] text-gold-400" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 Q100 -1 198 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
+      </h1>
+      <p class="mt-8 text-lg font-semibold text-brand-975" data-i18n="hSub"></p>
+
+      <form class="mt-6 flex max-w-xl items-center gap-2 rounded-full border border-saffron-300 bg-white p-1.5 pl-5 shadow-card focus-within:ring-4 focus-within:ring-gold-300/40" action="temples.html" method="get" role="search">
+        <svg class="size-5 shrink-0 text-sand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="searchInput" data-i18n="search"></label>
+        <input id="searchInput" name="q" type="search" class="field h-11 flex-1 px-1 text-base" data-i18n-ph="hPh" />
+        <button type="submit" class="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-brand-700 text-white transition-colors hover:bg-brand-800" data-i18n-label="search">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <dl class="mt-6 flex max-w-xl flex-wrap justify-center divide-x divide-sand-300 sm:justify-start sm:pl-8" id="heroStats"></dl>
+    </div>
+
+    <!-- Quick-link cards -->
+    <div class="reveal mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="quickCards"></div>
+
+    <!-- Temples near you -->
+    <section class="reveal mt-4 rounded-2xl border border-sand-200 bg-white p-4 shadow-card sm:p-5" id="near" aria-labelledby="nearT">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <svg class="size-6 shrink-0 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h2 class="font-sans text-xl font-extrabold tracking-tight text-brand-975" id="nearT" data-i18n="nearT"></h2>
+        <p class="text-sm text-sand-600" data-i18n="nearP"></p>
+        <div class="flex flex-wrap gap-2 lg:ml-auto">
+          <button type="button" class="btn btn-gold" id="locBtn" data-i18n="useLoc"></button>
+          <a class="btn btn-outline" href="temples.html#q" data-i18n="nearCity"></a>
+          <a class="btn btn-outline" href="temples.html" data-i18n="allTemples"></a>
+        </div>
+      </div>
+      <div class="mt-4 grid gap-3 empty:hidden sm:grid-cols-3" id="nearList" aria-live="polite"></div>
+    </section>
+
+    <!-- Panchang -->
+    <section class="reveal mt-6 rounded-3xl border border-gold-200 bg-linear-to-br from-saffron-50 via-white to-gold-100/60 p-5 shadow-card sm:p-8" id="panchang" aria-label="Panchang"></section>
+  </div>
+</header>
+
+<section class="section pt-16 lg:pt-20" id="groups">
+  <div class="page-container">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <h2 class="heading-bar" data-i18n="gT"></h2>
+      <a class="text-sm font-semibold text-brand-700 transition-colors hover:text-saffron-700" href="temples.html"><span data-i18n="allTemples"></span> →</a>
+    </div>
+    <div class="reveal grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" id="groupGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="deities">
+  <div class="page-container">
+    <div class="section-head reveal">
+      <div class="kicker" data-i18n="dK"></div><h2 class="heading-section" data-i18n="dT"></h2>
+      <div class="ornament" aria-hidden="true"><i></i>🪷<i></i></div><p class="section-lede" data-i18n="dP"></p>
+    </div>
+    <div class="deity-grid reveal grid grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 lg:grid-cols-8" id="deityGrid"></div>
+  </div>
+</section>
+
+<section class="section featured bg-sand-100" id="temples">
+  <div class="page-container">
+    <div class="section-head reveal">
+      <div class="kicker" data-i18n="tK"></div><h2 class="heading-section" data-i18n="tT"></h2>
+      <div class="ornament text-gold-500" aria-hidden="true"><i></i>✦<i></i></div><p class="section-lede" data-i18n="tP"></p>
+    </div>
+    <div class="temple-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8" id="templeGrid"></div>
+    <div class="mt-12 text-center"><a class="btn btn-accent btn-lg" href="temples.html"><span data-i18n="viewAll"></span> →</a></div>
+  </div>
+</section>
+
+<section class="section" id="regions">
+  <div class="page-container">
+    <div class="section-head reveal">
+      <div class="kicker" data-i18n="rK"></div><h2 class="heading-section" data-i18n="rT"></h2>
+      <div class="ornament" aria-hidden="true"><i></i>🔱<i></i></div>
+    </div>
+    <div class="region-grid reveal grid auto-rows-[180px] grid-cols-2 gap-4 sm:auto-rows-[210px] lg:grid-cols-4 lg:gap-5" id="regionGrid"></div>
+  </div>
+</section>
+
+<section class="section fest relative overflow-hidden bg-brand-950 text-white" id="festivals">
+  <div class="page-container">
+    <div class="section-head reveal">
+      <div class="kicker text-gold-300" data-i18n="fK"></div><h2 class="heading-section text-white" data-i18n="fT"></h2>
+      <div class="ornament" aria-hidden="true"><i></i>🪔<i></i></div><p class="section-lede text-sand-300" data-i18n="fP"></p>
+    </div>
+    <div class="fest-wrap relative z-10 reveal">
+      <div class="fest-list grid gap-3 lg:grid-cols-2" id="festList"></div>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3"><p class="fnote text-xs text-sand-400" data-i18n="fNote"></p><a class="font-semibold text-gold-300 transition-colors hover:text-gold-100" href="festivals.html"><span data-i18n="allFest"></span> →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta section" id="submit">
+  <div class="page-container">
+    <div class="cta-box reveal relative grid items-center gap-10 overflow-hidden rounded-3xl bg-brand-800 px-6 py-12 text-white sm:px-12 lg:grid-cols-[1.3fr_1fr] lg:px-16 lg:py-16">
+      <svg class="pointer-events-none absolute -top-28 -right-28 w-[420px] opacity-10" viewBox="0 0 400 400" fill="none" stroke="#fff" aria-hidden="true"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/></svg>
+      <div class="relative">
+        <h2 class="heading-section mt-0 text-white" data-i18n="ctaT"></h2><p class="mt-4 mb-8 max-w-xl leading-relaxed text-brand-100" data-i18n="ctaP"></p>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-primary btn-lg" href="submit.html">＋ <span data-i18n="submit"></span></a>
+          <a class="btn btn-ghost btn-lg" href="submit.html#photos" data-i18n="share"></a>
+        </div>
+      </div>
+      <svg class="lotus relative mx-auto w-52 max-w-full sm:w-64 lg:w-72" viewBox="0 0 300 220" aria-hidden="true">
+        <g stroke="#fff" stroke-width="1.5" opacity=".95">
+          <path d="M150 190 C80 180 30 140 20 100 C70 110 120 140 150 190Z" fill="#FFB6C8"/><path d="M150 190 C220 180 270 140 280 100 C230 110 180 140 150 190Z" fill="#FFB6C8"/>
+          <path d="M150 190 C95 160 70 110 80 60 C120 85 145 140 150 190Z" fill="#FFE1EA"/><path d="M150 190 C205 160 230 110 220 60 C180 85 155 140 150 190Z" fill="#FFE1EA"/>
+          <path d="M150 190 C120 140 120 70 150 20 C180 70 180 140 150 190Z" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/home.js"></script>
+</body>
+</html>

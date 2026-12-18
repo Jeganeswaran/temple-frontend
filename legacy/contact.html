@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2a050b" />
+<meta name="description" content="Contact the OurTemples team with questions, corrections or partnership ideas." />
+<title>Contact Us – OurTemples</title>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="lang-en" data-page="contact" data-title="cK">
+<!-- Nav, footer and toast are injected by assets/js/core.js -->
+
+<main id="main">
+<header class="page-hero">
+  <svg class="page-hero-mandala" aria-hidden="true"><use href="#mandala"/></svg>
+  <div class="page-container relative z-10">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="home"></a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="contact"></span></nav>
+    <div class="kicker mt-6 text-gold-300" data-i18n="cK"></div>
+    <h1 class="heading-section max-w-3xl text-white" data-i18n="cT"></h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-sand-200 sm:text-lg" data-i18n="cP"></p>
+  </div>
+</header>
+<section class="section bg-sand-100">
+  <div class="page-container grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-10">
+    <form class="surface reveal grid gap-5 p-6 sm:grid-cols-2 sm:p-8" id="contactForm" novalidate>
+      <div><label class="label" for="cName" data-i18n="formName"></label><input class="input" id="cName" name="name" type="text" autocomplete="name" required /></div>
+      <div><label class="label" for="cEmail" data-i18n="email"></label><input class="input" id="cEmail" name="email" type="email" autocomplete="email" required /></div>
+      <div class="sm:col-span-2"><label class="label" for="cSubject" data-i18n="formSubject"></label><select class="input" id="cSubject" name="subject"></select></div>
+      <div class="sm:col-span-2"><label class="label" for="cMsg" data-i18n="formMsg"></label><textarea class="input min-h-40 py-3" id="cMsg" name="message" rows="6" required></textarea></div>
+      <div class="sm:col-span-2"><button type="submit" class="btn btn-accent btn-lg">✉️ <span data-i18n="send"></span></button></div>
+    </form>
+    <aside class="flex flex-col gap-6">
+      <div class="surface reveal border-t-4 border-t-gold-400 p-6 sm:p-7">
+        <h2 class="mb-2 font-display text-2xl font-semibold text-brand-900 sm:text-[28px]" data-i18n="infoT"></h2>
+        <div class="flex gap-3.5 border-b border-sand-100 py-3.5"><div class="grid size-10 shrink-0 place-items-center rounded-xl bg-saffron-50 text-lg" aria-hidden="true">✉️</div><div class="min-w-0"><small class="mb-0.5 block text-xs text-sand-600" data-i18n="emailL"></small><a class="text-sm font-semibold break-all text-brand-700 hover:text-saffron-700" data-email></a></div></div>
+        <div class="flex gap-3.5 py-3.5"><div class="grid size-10 shrink-0 place-items-center rounded-xl bg-saffron-50 text-lg" aria-hidden="true">⏱️</div><div class="min-w-0"><small class="mb-0.5 block text-xs text-sand-600" data-i18n="respL"></small><b class="text-sm font-semibold text-brand-900" data-i18n="respV"></b></div></div>
+      </div>
+      <div class="surface reveal p-6 sm:p-7">
+        <h2 class="mb-3 font-display text-2xl font-semibold text-brand-900 sm:text-[28px]" data-i18n="faqT"></h2>
+        <details class="faq group border-b border-sand-100 py-3"><summary data-i18n="q1"></summary><p class="mt-2 text-sm leading-relaxed text-sand-600" data-i18n="a1"></p></details>
+        <details class="faq group border-b border-sand-100 py-3"><summary data-i18n="q2"></summary><p class="mt-2 text-sm leading-relaxed text-sand-600" data-i18n="a2"></p></details>
+        <details class="faq group py-3"><summary data-i18n="q3"></summary><p class="mt-2 text-sm leading-relaxed text-sand-600" data-i18n="a3"></p></details>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/contact.js"></script>
+</body>
+</html>

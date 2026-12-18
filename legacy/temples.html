@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2a050b" />
+<meta name="description" content="Browse every temple in the OurTemples directory — filter by deity or region." />
+<title>All Temples – OurTemples</title>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="lang-en" data-page="temples" data-title="tpT" data-nav="light">
+<!-- Nav, footer and toast are injected by assets/js/core.js -->
+
+<main id="main">
+<header class="relative overflow-hidden bg-linear-to-br from-white via-sand-50 to-saffron-50 pt-18">
+  <div class="pointer-events-none absolute -top-60 -right-24 size-[520px] rounded-full bg-radial from-gold-200/50 to-transparent to-70%" aria-hidden="true"></div>
+  <div class="page-container relative z-10 pt-10 pb-8 sm:pt-14">
+    <nav class="flex flex-wrap items-center gap-2 text-sm text-sand-600" aria-label="Breadcrumb"><a class="hover:text-brand-700" href="index.html" data-i18n="home"></a><span aria-hidden="true">/</span><span aria-current="page" class="text-brand-900" data-i18n="temples"></span></nav>
+    <h1 class="heading-bar mt-4 text-4xl sm:text-5xl lang-indic:text-3xl sm:lang-indic:text-4xl" data-i18n="temples"></h1>
+
+    <form class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_1fr_1fr]" id="filterForm" role="search">
+      <label class="sr-only" for="q" data-i18n="searchNav"></label>
+      <input id="q" name="q" type="search" autocomplete="off" class="input h-12 rounded-full px-5 sm:col-span-2 lg:col-span-1" data-i18n-ph="tpSearchPh" />
+      <label class="sr-only" for="d" data-i18n="fltDeity"></label>
+      <select id="d" name="deity" class="input h-12 rounded-full px-5"></select>
+      <label class="sr-only" for="r" data-i18n="fltRegion"></label>
+      <select id="r" name="region" class="input h-12 rounded-full px-5"></select>
+    </form>
+  </div>
+</header>
+
+<section class="pt-6 pb-20 lg:pb-28">
+  <div class="page-container">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2"><p class="text-[15px] text-sand-700" id="count" aria-live="polite"></p><div class="flex flex-wrap gap-2" id="chipbar"></div></div>
+      <a class="text-sm text-brand-900 underline decoration-sand-400 underline-offset-4 hover:text-brand-700 hover:decoration-brand-700" href="index.html#near" data-i18n="nearInstead"></a>
+    </div>
+    <div class="temple-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="templeGrid"></div>
+  </div>
+</section>
+</main>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/temples.js"></script>
+</body>
+</html>

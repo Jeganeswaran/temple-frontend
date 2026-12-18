@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2a050b" />
+<meta name="description" content="Temple details — legend, darshan timings, festivals, architecture, photos and directions." />
+<title>Temple – OurTemples</title>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="lang-en" data-page="temple" data-nav="solid">
+<!-- Nav, footer and toast are injected by assets/js/core.js -->
+
+<main id="main">
+  <div id="detailView"></div>
+</main>
+
+<div class="lb fixed inset-0 z-[100] hidden flex-col items-center justify-center bg-brand-975/95 p-4 [&.open]:flex" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="x lb-btn top-4 right-4 sm:top-6 sm:right-6" onclick="lbClose()" aria-label="Close">✕</button><button type="button" class="pv lb-btn top-1/2 left-2 -translate-y-1/2 sm:left-6" onclick="lbMove(-1)" aria-label="Previous photo">‹</button><button type="button" class="nx lb-btn top-1/2 right-2 -translate-y-1/2 sm:right-6" onclick="lbMove(1)" aria-label="Next photo">›</button>
+  <img id="lbImg" class="max-h-[78vh] max-w-[90vw] rounded-xl shadow-overlay" alt=""><div class="cap mt-4 max-w-[80vw] text-center text-[13px] text-sand-300 [&_a]:text-gold-200 [&_a]:underline [&_a]:hover:text-gold-100" id="lbCap"></div>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/js/pages/temple.js"></script>
+</body>
+</html>

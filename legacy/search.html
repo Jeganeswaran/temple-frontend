@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Search Temples – OurTemples</title>
+<meta name="robots" content="noindex" />
+<!-- Search now lives on the temple listing page. Old links (?q=&d=&r=) are forwarded there. -->
+<script>
+  (function(){
+    var i = new URLSearchParams(location.search), o = new URLSearchParams();
+    if (i.get("q")) o.set("q", i.get("q"));
+    if (i.get("d") && i.get("d") !== "All") o.set("deity", i.get("d"));
+    if (i.get("r")) o.set("region", i.get("r"));
+    location.replace("temples.html" + (o.toString() ? "?" + o : "") + "#q");
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=temples.html" /></noscript>
+</head>
+<body><a href="temples.html">Search temples</a></body>
+</html>

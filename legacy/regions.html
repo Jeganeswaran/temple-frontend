@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2a050b" />
+<meta name="description" content="Explore sacred temples region by region — South, North, East and West India." />
+<title>Regions – OurTemples</title>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="lang-en" data-page="regions" data-title="regions">
+<!-- Nav, footer and toast are injected by assets/js/core.js -->
+
+<main id="main">
+<header class="page-hero">
+  <svg class="page-hero-mandala" aria-hidden="true"><use href="#mandala"/></svg>
+  <div class="page-container relative z-10">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="home"></a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="regions"></span></nav>
+    <div class="kicker mt-6 text-gold-300" data-i18n="rK"></div>
+    <h1 class="heading-section max-w-3xl text-white" data-i18n="rT"></h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-sand-200 sm:text-lg" data-i18n="rP"></p>
+  </div>
+</header>
+<section class="section pb-10">
+  <div class="page-container">
+    <div class="region-grid reveal grid auto-rows-[180px] grid-cols-2 gap-4 sm:auto-rows-[210px] lg:grid-cols-4 lg:gap-5" id="regionGrid"></div>
+  </div>
+</section>
+<div class="bg-sand-100 pb-12"><div class="page-container" id="regionSections"></div></div>
+</main>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/regions.js"></script>
+</body>
+</html>

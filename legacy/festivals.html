@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2a050b" />
+<meta name="description" content="Festival calendar, today's panchang and the great utsavams celebrated at India's sacred temples." />
+<title>Festivals & Sacred Days – OurTemples</title>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="lang-en" data-page="festivals" data-title="festivals">
+<!-- Nav, footer and toast are injected by assets/js/core.js -->
+
+<main id="main">
+<header class="page-hero">
+  <svg class="page-hero-mandala" aria-hidden="true"><use href="#mandala"/></svg>
+  <div class="page-container relative z-10">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="home"></a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="festivals"></span></nav>
+    <div class="kicker mt-6 text-gold-300" data-i18n="fK"></div>
+    <h1 class="heading-section max-w-3xl text-white" data-i18n="fT"></h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-sand-200 sm:text-lg" data-i18n="fP"></p>
+  </div>
+</header>
+<section class="section fest relative overflow-hidden bg-brand-950 text-white">
+  <div class="page-container">
+    <div class="fest-wrap relative z-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+      <div class="reveal"><div class="fest-list flex flex-col gap-3" id="festList"></div><p class="fnote mt-4 text-xs text-sand-400" data-i18n="fNote"></p></div>
+      <div class="panchang reveal scroll-mt-24 rounded-3xl border border-gold-200/20 bg-white/[.04] p-6 sm:p-8" id="panchang"></div>
+    </div>
+  </div>
+</section>
+<section class="section bg-sand-100">
+  <div class="page-container">
+    <div class="section-head reveal">
+      <div class="kicker" data-i18n="festL"></div><h2 class="heading-section" data-i18n="festByT"></h2>
+      <div class="ornament text-gold-500" aria-hidden="true"><i></i>🪔<i></i></div><p class="section-lede" data-i18n="festByP"></p>
+    </div>
+    <div class="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="festByTemple"></div>
+  </div>
+</section>
+</main>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/festivals.js"></script>
+</body>
+</html>
